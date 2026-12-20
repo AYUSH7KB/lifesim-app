@@ -10,6 +10,8 @@ Privacy Standard: Zero-Knowledge / Ephemeral In-Memory Edge Compute.
 No database, no disk persistence, and no permanent personal data storage.
 """
 
+import base64
+import html
 import inspect
 import os
 
@@ -89,6 +91,83 @@ def render_notice(message_html: str, accent: str | None = None) -> None:
     render_html(f'<div class="notice-card"{style}>{message_html}</div>')
 
 
+def get_mascot_reaction(
+    bio_age_diff: float,
+    sleep_hours: float,
+    food_category: str | list[str] | pd.DataFrame,
+) -> dict[str, object]:
+    """Choose an elf expression and a practical Indian-style daily meal outline."""
+    if isinstance(food_category, pd.DataFrame):
+        context_columns = [
+            column for column in ("dish_name", "category", "glycemic_index", "prep_method")
+            if column in food_category.columns
+        ]
+        food_context = " ".join(
+            food_category[context_columns].fillna("").astype(str).to_numpy().ravel()
+        ).lower()
+    elif isinstance(food_category, str):
+        food_context = food_category.lower()
+    else:
+        food_context = " ".join(str(item) for item in food_category).lower()
+
+    junk_food = any(
+        term in food_context
+        for term in (
+            "fast food", "street indulgence", "junk", "pizza", "burger", "fries",
+            "deep-fried", "deep fried", "processed", "high sugar",
+        )
+    )
+    balanced_food = any(
+        term in food_context
+        for term in ("balanced", "whole grain", "staple", "fermented", "steamed", "sprouts")
+    )
+    healthy_food = any(
+        term in food_context
+        for term in ("low", "healthy", "probiotic", "lentil", "dal", "fruit", "vegetable")
+    )
+
+    if sleep_hours < 6:
+        expression, reaction = "sleepy.png", "Even a brave elf needs more rest—aim for an earlier night."
+    elif junk_food:
+        expression, reaction = "anger.png", "That treat can visit; let’s make the next plate kinder."
+    elif bio_age_diff > 0:
+        expression, reaction = "scared.png", "Your twin is running ahead—let’s give recovery some attention."
+    elif balanced_food and bio_age_diff <= 0 and sleep_hours >= 7:
+        expression, reaction = "determined.png", "Balanced choices—keep this steady rhythm going."
+    elif bio_age_diff <= -1 and healthy_food:
+        expression, reaction = "joy.png", "Your wholesome choices are making your elf glow!"
+    elif not food_context:
+        expression, reaction = "confused.png", "Choose a meal in the food list and I’ll shape your day."
+    else:
+        expression, reaction = "smug.png", "A thoughtful start—small steady choices add up."
+
+    if sleep_hours < 6:
+        evening = "Choose a light snack if hungry; skip late caffeine and make room for an earlier bedtime."
+        dinner = "Moong dal khichdi with vegetables; keep dinner comfortable and not too late."
+    else:
+        evening = "Seasonal fruit, sprouts chaat, or a small handful of roasted makhana."
+        dinner = "Vegetable sabzi with dal and chapati, or a light bowl of moong dal khichdi."
+
+    if junk_food:
+        lunch = "Dal or rajma, seasonal sabzi, chapati or a modest rice portion, and curd/chaas; swap fried sides for sprouts."
+    elif bio_age_diff > 0:
+        lunch = "A home-style dal, seasonal sabzi, chapati or rice, and curd/chaas; favor steamed or simmered options."
+    else:
+        lunch = "Dal or chana, seasonal sabzi, chapati or rice, and curd/chaas for a varied plate."
+
+    daily_diet_plan = {
+        "Morning": "Idli with sambar, or oats dalia with fruit; water alongside.",
+        "Lunch": lunch,
+        "Evening": evening,
+        "Dinner": dinner,
+    }
+    return {
+        "image_path": os.path.join("assets", "expressions", expression),
+        "reaction_line": reaction,
+        "daily_diet_plan": daily_diet_plan,
+    }
+
+
 # ==========================================================================
 # 2. IN-MEMORY PANDAS DATA PIPELINE (@st.cache_data)
 # ==========================================================================
@@ -128,6 +207,10 @@ def load_nutrition_dataframe(csv_path: str = "indian_food_nutrition.csv") -> pd.
 FONT_IMPORT = (
     "@import url('https://fonts.googleapis.com/css2?"
     "family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');"
+)
+ANCIENT_FONT_IMPORT = (
+    "@import url('https://fonts.googleapis.com/css2?"
+    "family=Cinzel:wght@400;500;600;700&display=swap');"
 )
 
 
@@ -246,6 +329,7 @@ def inject_dual_view_css(mode: str) -> None:
         css = f"""
         <style>
         {FONT_IMPORT}
+        {ANCIENT_FONT_IMPORT}
         html, body, [class*="css"] {{ font-family: 'Plus Jakarta Sans', sans-serif; }}
         .stApp {{
             background:
@@ -367,6 +451,99 @@ def inject_dual_view_css(mode: str) -> None:
             color: #F8FAFC;
             text-align: center;
         }}
+        .mascot-stage {{
+            min-height: 300px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            text-align: center;
+        }}
+        .mascot-image {{
+            width: min(100%, 240px);
+            max-height: 250px;
+            object-fit: contain;
+            filter: drop-shadow(0 0 22px rgba(34, 197, 94, 0.55));
+            animation: elfFloat 4s ease-in-out infinite;
+        }}
+        .mascot-fallback {{
+            width: 190px;
+            height: 190px;
+            display: grid;
+            place-items: center;
+            border: 1px solid rgba(0, 255, 136, 0.6);
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(34, 197, 94, 0.25), rgba(6, 31, 20, 0.9));
+            box-shadow: 0 0 35px rgba(0, 255, 136, 0.28);
+            font-size: 5rem;
+        }}
+        .mascot-caption {{
+            color: #b7f7d0;
+            font: 600 0.8rem 'Cinzel', serif;
+            letter-spacing: 0.14em;
+        }}
+        @keyframes elfFloat {{
+            0%, 100% {{ transform: translateY(0); }}
+            50% {{ transform: translateY(-7px); }}
+        }}
+        .ancient-diet-cloud {{
+            min-height: 260px;
+            position: relative;
+            overflow: visible;
+            padding: 28px 32px;
+            color: #e7ffeF;
+            background: radial-gradient(ellipse at 50% 30%, #103b27 0%, #061f14 72%);
+            border: 2px solid #00ff88;
+            border-radius: 48% 52% 43% 57% / 54% 46% 54% 46%;
+            box-shadow: 0 0 18px rgba(0, 255, 136, 0.55), 0 0 42px rgba(34, 197, 94, 0.28),
+                        inset 0 0 22px rgba(0, 255, 136, 0.16);
+            font-family: 'Cinzel', Georgia, serif;
+        }}
+        .ancient-diet-cloud::before {{
+            content: "";
+            position: absolute;
+            inset: 9px;
+            border: 1px solid rgba(0, 255, 136, 0.55);
+            border-radius: inherit;
+            pointer-events: none;
+        }}
+        .ancient-diet-cloud::after {{
+            content: "✧";
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: #8dffc2;
+            text-shadow: 0 0 10px #00ff88;
+            font-size: 1.2rem;
+        }}
+        .cloud-bubble {{
+            position: absolute;
+            left: -18px;
+            z-index: 0;
+            width: 30px;
+            height: 30px;
+            border: 1px solid #00ff88;
+            border-radius: 50%;
+            background: #082919;
+            box-shadow: 0 0 14px rgba(0, 255, 136, 0.55), inset 0 0 8px rgba(0, 255, 136, 0.2);
+        }}
+        .cloud-bubble-one {{ bottom: 44px; }}
+        .cloud-bubble-two {{ left: -36px; bottom: 19px; width: 19px; height: 19px; }}
+        .cloud-bubble-three {{ left: -48px; bottom: 0; width: 10px; height: 10px; }}
+        .ancient-diet-content {{ position: relative; z-index: 1; }}
+        .ancient-diet-cloud h3 {{
+            margin: 0 20px 14px 0;
+            color: #a7ffc9;
+            font: 700 1.12rem 'Cinzel', Georgia, serif;
+            text-shadow: 0 0 12px rgba(0, 255, 136, 0.7);
+        }}
+        .diet-meal {{
+            margin: 8px 0;
+            color: #e7ffeF;
+            font: 400 0.88rem/1.5 'Cinzel', Georgia, serif;
+        }}
+        .diet-meal strong {{ color: #86efac; }}
         </style>
         """
     render_html(css)
@@ -991,6 +1168,11 @@ def main() -> None:
             hydration_liters=float(st.session_state.hydration),
             selected_foods_df=filtered_food_df,
         )
+        st.session_state.mascot_reaction = get_mascot_reaction(
+            bio_age_diff=sim["biological_age"] - sim["chronological_age"],
+            sleep_hours=float(st.session_state.sleep),
+            food_category=filtered_food_df,
+        )
 
         delta_val = sim["total_delta"]
         delta_badge_color = "#2DD4BF" if delta_val <= 0 else "#F43F5E"
@@ -1070,6 +1252,48 @@ def main() -> None:
                 f"""
                 <div class="hud-card" style="border-left: 4px solid {border}; padding: 14px 20px;">
                   {alert_msg}
+                </div>
+                """
+            )
+
+        mascot_col, diet_col = st.columns([0.85, 1.5], gap="large")
+        with mascot_col:
+            image_path = st.session_state.mascot_reaction["image_path"]
+            if os.path.isfile(image_path):
+                with open(image_path, "rb") as image_file:
+                    image_data = base64.b64encode(image_file.read()).decode("ascii")
+                mascot_image = (
+                    f'<img class="mascot-image" src="data:image/png;base64,{image_data}" '
+                    'alt="Agemetry elf mascot expression">'
+                )
+            else:
+                mascot_image = '<div class="mascot-fallback" role="img" aria-label="Elf mascot">🧝</div>'
+            render_html(
+                f"""
+                <div class="hud-card mascot-stage">
+                  {mascot_image}
+                  <div class="mascot-caption">YOUR FUTURE TWIN COMPANION</div>
+                </div>
+                """
+            )
+        with diet_col:
+            reaction_line = html.escape(st.session_state.mascot_reaction["reaction_line"])
+            diet_plan = st.session_state.mascot_reaction["daily_diet_plan"]
+            diet_meals = "".join(
+                f'<div class="diet-meal"><strong>{html.escape(meal)}:</strong> '
+                f'{html.escape(recommendation)}</div>'
+                for meal, recommendation in diet_plan.items()
+            )
+            render_html(
+                f"""
+                <div class="ancient-diet-cloud">
+                  <span class="cloud-bubble cloud-bubble-one"></span>
+                  <span class="cloud-bubble cloud-bubble-two"></span>
+                  <span class="cloud-bubble cloud-bubble-three"></span>
+                  <div class="ancient-diet-content">
+                    <h3>{reaction_line}</h3>
+                    {diet_meals}
+                  </div>
                 </div>
                 """
             )
