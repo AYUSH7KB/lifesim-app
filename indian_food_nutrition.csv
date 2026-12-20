@@ -8,17 +8,17 @@ Sambhar (1 bowl),South Indian Staple,130,6.0,20.0,2.5,Low,Boiled/Simmered,-0.5
 Uttapam (1 pc),South Indian Staple,220,5.5,38.0,4.5,Low,Pan-Roasted,-0.3
 Pongal (1 bowl),South Indian Staple,310,8.0,45.0,10.0,Medium,Boiled/Tempered,-0.1
 Appam (2 pcs) with Stew,South Indian Staple,280,5.0,46.0,8.0,Medium,Fermented/Steamed,-0.2
-Dal Roti Sabzi (Thali),Balanced Meal,450,15.0,65.0,12.0,Low,Home-Cooked,-0.6
+Dal Chapati Sabzi (Thali),Balanced Meal,450,15.0,65.0,12.0,Low,Home-Cooked,-0.6
 Rajma Chawal (1 plate),North Indian Meal,420,14.0,68.0,9.0,Low,Boiled/Simmered,-0.4
 Chole Chawal (1 plate),North Indian Meal,440,13.0,70.0,11.0,Medium,Boiled/Simmered,-0.2
 Kadhi Pakora with Rice,North Indian Meal,460,11.0,62.0,17.0,Medium,Simmered/Fried,0.2
 Aloo Paratha (1 pc with Curd),North Indian Breakfast,340,7.5,48.0,13.0,Medium,Pan-Fried,0.2
 Paneer Paratha (1 pc),North Indian Breakfast,390,14.0,44.0,17.0,Low,Pan-Fried,0.0
 Gobi Paratha (1 pc),North Indian Breakfast,310,6.5,46.0,11.0,Medium,Pan-Fried,0.1
-Palak Paneer with 2 Rotis,North Indian Meal,430,18.0,45.0,19.0,Low,Home-Cooked,-0.4
+Palak Paneer with 2 Chapatis,North Indian Meal,430,18.0,45.0,19.0,Low,Home-Cooked,-0.4
 Dal Makhani with 1 Naan,Rich North Indian Meal,580,16.0,66.0,27.0,Medium,Slow-Cooked/Creamy,0.5
 Butter Chicken with 1 Naan,Rich North Indian Meal,640,28.0,58.0,32.0,Medium,Creamy/Roasted,0.6
-Tandoori Roti (2 pcs),Whole Grain Bread,220,7.0,44.0,1.5,Low,Baked/Tandoor,-0.4
+Tandoori Chapati (2 pcs),Whole Grain Bread,220,7.0,44.0,1.5,Low,Baked/Tandoor,-0.4
 Butter Naan (1 pc),Refined Bread,310,7.5,50.0,9.0,High,Baked/Buttered,0.5
 Vegetable Pulao (1 bowl),Rice Dish,290,6.0,48.0,8.0,Medium,Steamed/Tempered,-0.1
 Chicken Biryani (1 plate),Rice Dish,540,26.0,60.0,21.0,Medium,Dum-Cooked,0.3
@@ -38,7 +38,7 @@ Sprouts Chaat (1 bowl),High-Protein Snack,150,9.5,24.0,1.5,Low,Raw/Steamed,-0.7
 Paneer Tikka (6 pcs),Protein Starter,280,18.0,8.0,19.0,Low,Grilled/Tandoor,-0.2
 Tandoori Chicken (2 pcs),Protein Starter,300,32.0,4.0,16.0,Low,Grilled/Tandoor,-0.3
 Boiled Eggs (2 pcs),Protein Staple,155,12.5,1.0,11.0,Low,Boiled,-0.4
-Egg Bhurji with 2 Rotis,Balanced Meal,380,18.0,42.0,15.0,Low,Pan-Cooked,-0.3
+Egg Bhurji with 2 Chapatis,Balanced Meal,380,18.0,42.0,15.0,Low,Pan-Cooked,-0.3
 Roasted Makhana (1 bowl),Healthy Snack,110,3.0,20.0,1.5,Low,Dry-Roasted,-0.5
 Mixed Nuts & Seeds (30g),Healthy Fat Snack,180,6.0,6.0,15.0,Low,Raw/Roasted,-0.6
 Seasonal Fruit Bowl,Micronutrient Snack,120,1.5,28.0,0.5,Low,Raw,-0.6
@@ -76,3 +76,18 @@ Sweet Lassi (1 glass),Dairy Beverage,240,6.5,36.0,7.5,High,Blended/Sugared,0.4
 Nimbu Pani (Low Sugar),Hydration,45,0.2,11.0,0.0,Low,Fresh-Mixed,-0.2
 Coconut Water (1 glass),Electrolyte Hydration,45,1.5,9.0,0.5,Low,Natural,-0.4
 Energy Drink (250ml),Stimulant/High Sugar,115,0.0,28.0,0.0,High,Processed/Caffeinated,1.0
+Chapati (1 pc),Whole Grain Bread,80,2.5,15.0,1.0,Medium,Pan-Cooked,-0.4
+Plain Paratha (1 pc),Whole Grain Bread,260,5.5,38.0,9.0,Medium,Pan-Fried,0.2
+Plain Rice (1 bowl),Rice Dish,205,4.3,45.0,0.4,High,Boiled,0.1
+Lentil Curry with Rice (1 plate),Balanced Meal,390,14.0,68.0,6.0,Low,Boiled,-0.4
+Vegetable Sandwich (1 sandwich),Snack,300,10.0,42.0,10.0,Medium,Assembled,-0.1
+Grilled Cheese Sandwich (1 sandwich),Fast Food,420,18.0,42.0,20.0,Medium,Grilled,0.4
+Cheese Pizza (2 slices),Fast Food,560,24.0,62.0,24.0,High,Baked,0.8
+Vegetable Pizza (2 slices),Fast Food,480,20.0,62.0,16.0,High,Baked,0.5
+Chicken Pizza (2 slices),Fast Food,550,28.0,58.0,22.0,High,Baked,0.6
+Tomato Pasta (1 plate),Fast Food,400,13.0,65.0,9.0,Medium,Boiled/Simmered,0.2
+Creamy Pasta (1 plate),Fast Food,520,18.0,62.0,22.0,Medium,Boiled/Creamy,0.6
+Vegetable Fried Rice (1 plate),Indo-Chinese,430,9.0,68.0,13.0,High,Stir-Fried,0.6
+Chicken Fried Rice (1 plate),Indo-Chinese,520,22.0,70.0,16.0,High,Stir-Fried,0.5
+Chicken Burger (1 pc),Fast Food,520,27.0,45.0,25.0,High,Grilled/Fried,0.8
+Omelette (2 eggs),Protein Staple,220,14.0,1.0,17.0,Low,Pan-Cooked,-0.2

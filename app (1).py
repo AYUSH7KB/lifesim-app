@@ -729,7 +729,7 @@ def init_prototype_defaults() -> None:
         "hydration": 2.5,
         "selected_dishes": [
             "Idli (2 pcs)",
-            "Dal Roti Sabzi (Thali)",
+            "Dal Chapati Sabzi (Thali)",
             "Curd / Chaas (1 glass)",
             "Masala Chai (Regular, 1 cup)",
         ],
